@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Водопадский Вестник • Город Великолепия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2b2b2b;
+            font-family: 'Georgia', 'Times New Roman', 'Plantagenet Cherokee', serif;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper {
+            max-width: 860px;
+            width: 100%;
+            background: #fcf8ec;
+            border: 3px solid #2c2c2c;
+            padding: 35px 30px 25px;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px double #2c2c2c;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1f1f1f;
+            margin-bottom: 5px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 0 #c0b28a;
+        }
+
+        .header .subtitle {
+            font-size: 20px;
+            font-style: italic;
+            border-top: 1px dashed #4a3e2e;
+            border-bottom: 1px dashed #4a3e2e;
+            display: inline-block;
+            padding: 6px 30px;
+            margin: 10px 0 8px;
+            color: #1f1f1f;
+        }
+
+        .header .issue {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 600;
+            border-top: 1px solid #3f321e;
+            padding-top: 10px;
+            margin-top: 5px;
+            color: #1f1f1f;
+            flex-wrap: wrap;
+        }
+
+        .price-tag {
+            background: #2f2a1f;
+            color: #f2e9d0;
+            padding: 3px 15px;
+            border-radius: 30px;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            border-bottom: 2px dotted #4f432b;
+            padding-bottom: 5px;
+            margin: 30px 0 15px;
+            color: #1f1f1f;
+            text-transform: uppercase;
+        }
+
+        .section-title small {
+            font-size: 18px;
+            font-style: italic;
+            text-transform: none;
+            font-weight: 400;
+        }
+
+        p, li {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #4f3e22;
+            margin: 25px 0;
+        }
+
+        strong {
+            font-weight: 700;
+        }
+
+        .weather-block {
+            background: #eee7d9;
+            border: 2px solid #3b3222;
+            padding: 18px 20px;
+            margin: 20px 0 25px;
+            box-shadow: inset 1px 1px 0 #fff9ef, 4px 4px 0 rgba(0,0,0,0.15);
+        }
+
+        .weather-line {
+            display: flex;
+            border-bottom: 1px solid #7a6b50;
+            padding: 8px 0;
+            font-weight: 500;
+        }
+        .weather-line:last-child {
+            border-bottom: none;
+        }
+        .weather-line strong {
+            min-width: 140px;
+            display: inline-block;
+        }
+
+        .market-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        .market-list li {
+            padding: 8px 0 8px 10px;
+            border-bottom: 1px dashed #5f543a;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .market-list .price {
+            font-weight: bold;
+            background: #30281c;
+            color: #f0e2c5;
+            padding: 3px 15px;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+
+        .jokes {
+            background: #f2ebda;
+            border: 3px double #4f3f28;
+            padding: 25px 25px 15px;
+            margin: 30px 0;
+            box-shadow: 6px 6px 0 #b7a989;
+        }
+
+        .jokes h2 {
+            font-size: 36px;
+            border-bottom: 2px solid #3b2e19;
+            margin-bottom: 20px;
+            color: #1e1a0f;
+        }
+
+        /* Байки теперь со строками */
+        .joke-item {
+            margin-bottom: 28px;
+            padding-left: 25px;
+            border-left: 6px solid #6b4f2b;
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.7;
+            font-family: 'Georgia', serif;
+        }
+
+        .joke-item::before {
+            content: "❧";
+            margin-right: 10px;
+            font-style: normal;
+            color: #4a3a1e;
+        }
+
+        .joke-item .line {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .evening-box {
+            border: 3px double #312e24;
+            padding: 20px 25px;
+            margin: 30px 0 20px;
+            background: #e5dcc9;
+        }
+
+        .evening-box h3 {
+            font-size: 30px;
+            font-weight: 700;
+            border-bottom: 2px solid #51442a;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .evening-box ul {
+            list-style: none;
+            font-size: 18px;
+            line-height: 2.2;
+        }
+        .evening-box ul li:before {
+            content: "✦";
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin: 30px 0 10px;
+            font-size: 20px;
+            font-variant: small-caps;
+            color: #2d281b;
+            border-top: 2px solid #413825;
+            padding-top: 20px;
+        }
+
+        .columns-2, .teaser-row, .last-line {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 40px; }
+            .header .issue { flex-direction: column; align-items: center; gap: 5px; }
+            .weather-line { flex-direction: column; }
+            .weather-line strong { min-width: auto; }
+            .newspaper { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper">
+
+    <!-- ШАПКА -->
+    <div class="header">
+        <h1>ВОДОПАДСКИЙ ВЕСТНИК</h1>
+        <div class="subtitle">Ежедневная газета Города Великолепия</div>
+        <div class="issue">
+            <span><strong>Год 1492 DR, 18 Элейнта (Осенний лист)</strong></span>
+            <span><strong>№ 849</strong></span>
+            <span class="price-tag">2 медных осколка</span>
+        </div>
+    </div>
+
+    <!-- ПОГОДА -->
+    <div class="weather-block">
+        <h2 style="font-size:30px; margin-bottom:15px; border-bottom:2px solid #3d311a;">ПОГОДА В ВОДОПАДЕ: МОРОСЬ И ВЕТЕР</h2>
+        <div class="weather-line"><strong>Утро:</strong> <span>С моря задувает свежий ветер. Небо затянуто высокой серой пеленой. Солнце едва угадывается как светлое пятно за облаками.</span></div>
+        <div class="weather-line"><strong>День:</strong> <span>Начинается мелкий, противный «косой» дождь. Он идет с перерывами, но постоянно. Ветер порывистый, срывает шляпы и вывески. В Северном Районе зонтики стали признаком хорошего тона.</span></div>
+        <div class="weather-line"><strong>Эффект для путешественников:</strong> <span>Факелы на открытом воздухе горят вполсилы, давая тусклый свет.</span></div>
+        <div class="weather-line"><strong>Вечер:</strong> <span>Дождь усиливается до умеренного. Улицы пустеют. В тавернах — аншлаг.</span></div>
+        <div class="weather-line"><strong>Ночь:</strong> <span>Дождь стихает, но ветер не унимается. Вихри гоняют по мостовым мокрые листья.</span></div>
+    </div>
+
+    <hr>
+
+    <!-- СУДЕБНАЯ ХРОНИКА -->
+    <h2 class="section-title">СУДЕБНАЯ ХРОНИКА: <small>ВАРГ ОПРАВДАН, КЛИРИКИ ОШТРАФОВАНЫ</small></h2>
+    <p><em>Наш корреспондент сообщает с места событий</em></p>
+    <p>Вчера в Зале Слушаний №3 Магистр Гелдан вынес окончательный вердикт по громкому делу о незаконном ввозе варга.</p>
+    <p>Обвиняемые: двое клириков Церкви Тира и сопровождавший их гном признаны виновными в нарушении правил регистрации, но освобождены от более тяжких обвинений благодаря активному содействию в ликвидации угрозы в городских коллекторах.</p>
+    <p><strong>Наказание:</strong></p>
+    <ul>
+        <li><strong>Штраф:</strong> 50 золотых драконов в пользу Городской Гвардии</li>
+        <li><strong>Дополнительный налог для жрецов:</strong> 2 серебряных осколка</li>
+    </ul>
+    <p><strong>Что стало с варгом:</strong><br>
+    Благодаря экспертному заключению представителя Изумрудного Альянса зверь признан жертвой обстоятельств, а не опасным хищником. Варг передан под опеку Альянса для реабилитации.</p>
+    <p>— <em>"Суд учел все обстоятельства. Закон не должен быть слепым орудием, но и не может закрывать глаза на нарушения"</em>, — заявил Магистр Гелдан после оглашения приговора.</p>
+    <p>Представители Церкви Тира от комментариев пока воздержались, однако наш источник сообщает, что внутри ордена ожидаются дисциплинарные разбирательства.</p>
+
+    <hr>
+
+    <!-- ГОРОДСКАЯ СТРАЖА НАНИМАЕТ НАЕМНИКОВ -->
+    <h2 class="section-title">ГОРОДСКАЯ СТРАЖА НАНИМАЕТ НАЕМНИКОВ</h2>
+    <p>В связи с ростом беспорядков и увеличением числа преступлений, Городская Стража Водопада объявляет о временном наборе наемников для усиления патрулей.</p>
+    <p><strong>Условия найма:</strong></p>
+    <ul>
+        <li>Наемники принимаются на срок до полной стабилизации обстановки</li>
+        <li>Ежедневная плата составляет 10% от заработка, полученного за выполнение контрактов Стражи</li>
+        <li>Снаряжение и питание предоставляются</li>
+    </ul>
+    <p>— <em>"Наши ряды поредели после трагедии в канализации, — заявил комендант Стражи. — Мы вынуждены обратиться за помощью к опытным бойцам. Временные трудности должны быть преодолены, и мы призываем всех, кто готов защищать город, присоединиться к нам"</em>.</p>
+
+    <div style="border:2px solid #000; padding:15px; margin:25px 0; background:#eee7d9;">
+        <h3 style="font-size:24px; text-align:center; border-bottom:2px solid #000; padding-bottom:8px;">ВСТУПАЙ В СТРАЖУ — ЗАЩИТИ ВОДОПАД!</h3>
+        <p style="font-size:18px;"><strong>Городской Дозор приглашает на службу:</strong></p>
+        <p>Требуются: крепкие и смелые граждане, готовые встать на защиту улиц.</p>
+        <p>Обращаться: в казармы у Северных ворот, спросить сержанта Халланта.</p>
+        <p style="text-align:center; font-weight:bold; font-size:20px;">Защити свой город! Водопад ждет тебя!</p>
+    </div>
+
+    <hr>
+
+    <!-- ПРОИСШЕСТВИЯ В НОЧНОМ ГОРОДЕ -->
+    <h2 class="section-title">ПРОИСШЕСТВИЯ В НОЧНОМ ГОРОДЕ: <small>СТЫЧКИ И КРАЖИ УЧАСТИЛИСЬ</small></h2>
+    <p><strong>Горожане, сохраняйте бдительность!</strong></p>
+    <p>По сообщениям Городской Стражи, за последние сутки в Северном Районе и Портовом квартале зафиксировано три вооруженных столкновения между членами Жентерима и Ксанатара.</p>
+    <p>Особо тревожный случай произошел на складах у Улицы Мечников, где в ходе перестрелки пострадал случайный прохожий. Очевидцы сообщают, что нападавшие скрылись в сторону Полевого Района. Стража ведет поиски.</p>
+    <p>Участились также случаи открытых краж на Торговом Рынке и в Южном Районе. Грабители действуют нагло, не скрывая лиц, и скрываются в темных переулках.</p>
+    <p>— <em>"Я вышел выбросить помои, а они там прямо на мостовой режут друг друга! У одного на руке глаз светился, у второго татуировка виверны"</em>, — рассказал перепуганный лавочник с Торгового Рынка.</p>
+    <p><strong>Рекомендации Городского Дозора:</strong></p>
+    <ul>
+        <li>Не вступайте в разговоры с людьми, имеющими татуировки глаза или виверны</li>
+        <li>Не выходите из дома после заката без крайней нужды</li>
+        <li>При первых признаках беспорядков звоните в колокол и вызывайте стражу</li>
+    </ul>
+
+    <hr>
+
+    <!-- ГИБЕЛЬ СЕРЖАНТА КАЛЛУМА -->
+    <h2 class="section-title">ГИБЕЛЬ СЕРЖАНТА КАЛЛУМА: <small>ГЕРОЙ СЕРОГО ДОЗОРА</small></h2>
+    <p><em>Наш репортаж</em></p>
+    <p>С прискорбием сообщаем о гибели сержанта Каллума из отряда Серого Дозора. Опытный стражник, ветеран множества операций, погиб при исполнении служебного долга в городских коллекторах под улицей Тролличьего Затора.</p>
+    <p>По предварительным данным, сержант Каллум возглавлял отряд, отправленный на поиски пропавших золотарей из Гильдии Чистильщиков. Отряд столкнулся с опасным существом, засевшим в логове паутины. Каллум прикрывал отступление своих людей и был смертельно ранен.</p>
+    <p>— <em>"Он был лучшим из нас, — сообщил наш источник в Страже. — Всегда первым шел в опасные места. За годы службы спас десятки жизней. Мы будем его помнить"</em>.</p>
+    <p>Похороны сержанта Каллума состоятся завтра утром в Храме Тира в Морском Районе. Городская Стража приглашает всех желающих отдать дань уважения герою.</p>
+
+    <hr>
+
+    <!-- РЫНОК -->
+    <h2 class="section-title">РЫНОК РАСТИТЕЛЬНЫХ КУЛЬТУР: <small>ЦЕНЫ НАЧИНАЮТ СТАБИЛИЗИРОВАТЬСЯ</small></h2>
+    <p>После недели ливней на рынке наметилось небольшое улучшение. Колодцы наполняются, и первые партии овощей из окрестных деревень начинают поступать в город.</p>
+    <p><strong>Что почем сегодня на Торговом Рынке:</strong></p>
+    <ul class="market-list">
+        <li><span>Буханка хлеба</span> <span class="price">8 медных ↓</span></li>
+        <li><span>Мука (фунт)</span> <span class="price">8 медных ↓</span></li>
+        <li><span>Мешок яблок</span> <span class="price">4 серебряных ↓</span></li>
+        <li><span>Дорожный рацион</span> <span class="price">1 золотой без измен.</span></li>
+        <li><span>Свежая зелень (пучок)</span> <span class="price">2 серебряных ↓</span></li>
+    </ul>
+    <p>Торговцы надеются, что затяжные осенние дожди поправят положение и через месяц-другой цены вернутся к обычным.</p>
+    <p>— <em>"Ну наконец-то! — радуется торговец зеленью с Рынка. — Еще пару недель таких дождей, и у меня будут не просто пучки, а целые корзины!"</em></p>
+
+    <hr>
+
+    <!-- БАЙКИ СТРОКАМИ -->
+    <div class="jokes">
+        <h2>БАЙКИ ИЗ ТРАКТИРА «ПЬЯНЫЙ БЕГЕМОТ»</h2>
+
+        <div class="joke-item">
+            — Встречаются дварф и эльф за стойкой. Дварф похваляется:<br>
+            — Мой дед выковал топор, которым разрубил скалу пополам!<br>
+            Эльф невозмутимо:<br>
+            — А мой дед спел песню, от которой скала сама расступилась.<br>
+            Дварф хмыкает:<br>
+            — И что, твой дед тоже потом три дня пил, чтобы руки не дрожали?<br>
+            Эльф задумался:<br>
+            — Нет, он три дня пел, чтобы голос не дрожал.
+        </div>
+
+        <div class="joke-item">
+            — Подходит приключенец к торговцу магическими предметами:<br>
+            — У вас есть кольцо невидимости?<br>
+            — Есть, 500 золотых.<br>
+            — Дорого! А подешевле?<br>
+            — Есть кольцо, которое делает тебя незаметным для драконов.<br>
+            — И сколько?<br>
+            — 10 золотых.<br>
+            — А почему так дёшево?<br>
+            — Потому что оно работает только когда дракон уже тебя съел.
+        </div>
+
+        <div class="joke-item">
+            — Заходит в трактир человек в облезлой мантии, садится и заказывает воду. Трактирщик удивлён:<br>
+            — Воду? У нас лучший эль в городе!<br>
+            Человек отвечает:<br>
+            — Я маг, я превращаю воду в вино.<br>
+            Трактирщик обрадовался:<br>
+            — Так пейте наше вино, оно дешевле воды!<br>
+            Маг задумался и сказал:<br>
+            — Хм, а я об этом не подумал...
+        </div>
+
+        <div class="joke-item">
+            — Двое приключенцев возвращаются в таверну после квеста. Один несёт мешок с золотом, второй — огромный рог.<br>
+            Бармен спрашивает:<br>
+            — Это что, трофей с единорога?<br>
+            Приключенец гордо:<br>
+            — Нет, это рог бывшего нанимателя. Он отказался платить!<br>
+            Бармен задумчиво:<br>
+            — И как же ты его получил?<br>
+            — Просто сказал ему, что его новый плащ — на самом деле просто выкрашенная скатерть. Он покраснел, и рог сам отвалился.
+        </div>
+    </div>
+
+    <!-- ВЕЧЕРНИЙ ВЫПУСК -->
+    <div class="evening-box">
+        <h3>ЧИТАЙТЕ В ВЕЧЕРНЕМ ВЫПУСКЕ:</h3>
+        <ul>
+            <li><strong>Список новых налогов на экзотическую фауну</strong> — что изменится для владельцев монстров.</li>
+            <li><strong>Репортаж с похорон сержанта Каллума</strong> — прощание с героем Серого Дозора.</li>
+            <li><strong>Гороскоп на завтра</strong> — что звезды сулят жителям районов.</li>
+            <li><strong>Свежие цены на рынке</strong> после объявления итогов недели.</li>
+        </ul>
+    </div>
+
+    <!-- ПОДПИСКА -->
+    <div class="footer-note">
+        <strong>Подписывайтесь на «Водопадский Вестник» и будьте в курсе всех событий Города Великолепия!</strong>
+    </div>
+
+    <!-- ВСЁ -->
+</div>
+</body>
+</html>
